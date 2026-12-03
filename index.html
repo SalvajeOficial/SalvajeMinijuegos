@@ -142,6 +142,10 @@ body.menuon{background:#0b0909;overflow:hidden}body.menuon .top{display:none}
 .jf fieldset{border:3px solid var(--line);background:var(--card);margin:0 0 12px;padding:10px 12px}.jf legend{font-weight:800;padding:0 6px}
 .jf .rowf{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid light-dark(#e2d9c6,#2e2622)}.jf .rowf:last-child{border:0}
 .jf input[type=range]{width:100%}.jf output{font-weight:800;text-align:right}.jf .chk{display:flex;gap:8px;align-items:center;font-weight:800;padding:6px 0}.jf .chk input{width:22px;height:22px}
+.sts .kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}.sts .kp div{border:2px solid var(--line);padding:8px 10px;background:var(--bg)}.sts .kp b{display:block;font:400 28px/1 Anton,Impact,sans-serif}.sts .kp span{font-size:13px;color:var(--mute)}
+.sts h4{margin:14px 0 6px;font-size:15px}.sts .bars{display:flex;align-items:flex-end;gap:3px;height:90px;border-bottom:2px solid var(--line);padding-top:6px}.sts .bars i{flex:1;background:#d8261d;min-height:2px;position:relative}.sts .bars i em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 10px Archivo,sans-serif;font-style:normal}
+.sts .bl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}.sts .hb{display:grid;grid-template-columns:78px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.sts .hb span{height:12px;background:var(--line);opacity:.12}.sts .hb span s{display:block;height:100%;background:#d8261d;opacity:8}
+.sts .hb .tr{background:light-dark(#e6dcc8,#2e2622);opacity:1;height:12px}.sts .hb .tr s{background:#d8261d}.sts ol{margin:0;padding-left:20px;font-size:14px}.sts li{margin:2px 0}.sts .stm{color:var(--mute);font-size:14px}.strf{margin-top:12px}
 .jf table{width:100%;border-collapse:collapse;font-size:14px}.jf th,.jf td{padding:4px;text-align:left}.jf td input{width:64px;min-height:36px;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px}
 .jf textarea,.jf .tx{width:100%;font:16px/1.4 Archivo,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}.jf textarea{min-height:120px}
 .jst{font-weight:800;margin:8px 0;min-height:1.4em}.jbtns{display:flex;gap:10px;flex-wrap:wrap}
@@ -154,6 +158,7 @@ body.menuon{background:#0b0909;overflow:hidden}body.menuon .top{display:none}
 <section id="jefe" hidden>
  <div class="rk jf"><h2>Panel del jefe</h2><p id="jfSub">Ajusta los minijuegos. Al guardar, el cambio se aplica a todo el que juegue.</p>
   <form id="jfLogin" hidden><fieldset><legend>Entra como jefe</legend><p style="margin:0 0 8px;font-size:14px">Con el correo y la contraseña del usuario que creaste en Supabase.</p><input class="tx" id="jfMail" type="email" autocomplete="username" placeholder="correo" required> <input class="tx" id="jfPass" type="password" autocomplete="current-password" placeholder="contraseña" required style="margin-top:8px"><div class="jbtns" style="margin-top:10px"><button class="p" type="submit">Entrar</button></div></fieldset></form>
+  <div id="jfStatsW" hidden><fieldset class="sts"><legend>Estadísticas</legend><div id="jfStatsC"><p class="stm">Cargando…</p></div><button type="button" class="strf" id="jfStRef">Actualizar</button></fieldset></div>
   <form id="jfForm" hidden>
    <fieldset><legend>Llega al ensayo</legend><label class="chk"><input type="checkbox" id="j_e_on"> Juego activo en el menú</label><div id="jfE"></div></fieldset>
    <fieldset><legend>Salvaje Fighter</legend><label class="chk"><input type="checkbox" id="j_f_on"> Juego activo en el menú</label><div id="jfF"></div>
@@ -1111,10 +1116,34 @@ function fillJefe(c){for(const g of ['ensayo','fighter']){$('j_'+(g==='ensayo'?'
  M.forEach(m=>['vida','fuerza','vel'].forEach(k=>$('s_'+m.id+'_'+k).value=c.fighter.stats[m.id][k]));$('j_lema').value=c.general.lema;$('j_exc').value=c.general.excusas.join('\n')}
 function readJefe(){const c={ensayo:{on:$('j_e_on').checked},fighter:{on:$('j_f_on').checked,stats:{}},general:{lema:$('j_lema').value,excusas:$('j_exc').value.split('\n')}};
  for(const g of ['ensayo','fighter'])for(const k in CFG_LIM[g])c[g][k]=Number($('j_'+g+'_'+k).value);M.forEach(m=>{c.fighter.stats[m.id]={};['vida','fuerza','vel'].forEach(k=>c.fighter.stats[m.id][k]=Number($('s_'+m.id+'_'+k).value))});return cleanCfg(c)}
-function openJefe(){$('jfSt').textContent='';if(SUPA&&!jefeTok){$('jfLogin').hidden=false;$('jfForm').hidden=true;$('jfSub').textContent='Solo para el jefe. Entra para ajustar los minijuegos.';return}
+function openJefe(){$('jfSt').textContent='';if(SUPA&&!jefeTok){$('jfStatsW').hidden=true;$('jfLogin').hidden=false;$('jfForm').hidden=true;$('jfSub').textContent='Solo para el jefe. Entra para ajustar los minijuegos.';return}
  if(!SUPA&&!isOwner){$('jfLogin').hidden=true;$('jfForm').hidden=true;$('jfSub').textContent='Este panel solo lo puede abrir el dueño del juego.';return}
- $('jfLogin').hidden=true;$('jfForm').hidden=false;fillJefe(CFG)}
+ $('jfLogin').hidden=true;$('jfForm').hidden=false;fillJefe(CFG);$('jfStatsW').hidden=!SUPA;if(SUPA)loadStats()}
 $('jfLogin').onsubmit=async e=>{e.preventDefault();$('jfSub').textContent='Entrando…';try{const r=await sb('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('jfMail').value.trim().toLowerCase(),password:$('jfPass').value}});jefeTok=r&&r.access_token;try{sessionStorage.setItem('salvaje_jefe',jefeTok)}catch(x){}$('jfPass').value='';openJefe();$('jfSub').textContent='Ajusta los minijuegos. Al guardar, el cambio se aplica a todo el que juegue.'}catch(x){$('jfSub').textContent='No se ha podido entrar. Revisa el correo y la contraseña.'}};
+
+const NOMS={nico:'Nico',adri:'Adri',david:'David',jorge:'Jorge',richard:'Richard',miguel:'Miguel'};
+const LGN=id=>{const l=LOGROS.find(x=>x.id===id);return l?l.t:id};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadStats(){const C=$('jfStatsC');C.innerHTML='<p class="stm">Cargando…</p>';
+ try{const [P,LG2]=await Promise.all([sb('/rest/v1/partidas?select=created_at,juego,apodo,personaje,rival,gana,tiempo,puntos&order=id.desc&limit=10000'),sb('/rest/v1/logros_resumen?select=*')]);
+  const ps=Array.isArray(P)?P:[],n=ps.length,jug=new Set(ps.map(p=>p.apodo)).size,now=new Date(),day=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
+  const today=day(now),hoy=ps.filter(p=>day(p.created_at)===today).length,w7=ps.filter(p=>now-new Date(p.created_at)<7*864e5).length;
+  const ens=ps.filter(p=>p.juego==='ensayo'),fig=ps.filter(p=>p.juego==='fighter');
+  const days=[];for(let i=13;i>=0;i--){const d=new Date(now-i*864e5);days.push({k:day(d),l:d.getDate()+'/'+(d.getMonth()+1),c:0})}ps.forEach(p=>{const x=days.find(d=>d.k===day(p.created_at));if(x)x.c++});const mx=Math.max(1,...days.map(d=>d.c));
+  const cnt=a=>{const m={};a.forEach(p=>m[p.personaje]=(m[p.personaje]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const hb=(rows,tot)=>rows.length?rows.map(([k,v])=>`<div class="hb"><b>${esc(NOMS[k]||k)}</b><span class="tr"><s style="width:${Math.round(v/Math.max(1,rows[0][1])*100)}%"></s></span><em style="font-style:normal">${v}</em></div>`).join(''):'<p class="stm">Sin partidas todavía.</p>';
+  const pj={};ps.forEach(p=>{const r=pj[p.apodo]||(pj[p.apodo]={n:0,w:0});r.n++;if(p.gana)r.w++});const top=Object.entries(pj).sort((a,b)=>b[1].n-a[1].n).slice(0,10);
+  const lg=(Array.isArray(LG2)?LG2:[]).map(x=>[x.logro,Number(x.total)||0]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const fmt=d=>{const x=new Date(d);return x.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' '+x.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+  C.innerHTML=`<div class="kp"><div><b>${n}</b><span>partidas en total</span></div><div><b>${jug}</b><span>jugadores distintos</span></div><div><b>${hoy}</b><span>partidas hoy</span></div><div><b>${w7}</b><span>últimos 7 días</span></div><div><b>${ens.length}</b><span>Llega al ensayo</span></div><div><b>${fig.length}</b><span>Salvaje Fighter</span></div></div>
+  <h4>Partidas por día (últimas 2 semanas)</h4><div class="bars">${days.map(d=>`<i style="height:${d.c/mx*100}%" title="${d.l}: ${d.c}">${d.c?`<em>${d.c}</em>`:''}</i>`).join('')}</div><div class="bl"><span>${days[0].l}</span><span>hoy</span></div>
+  <h4>Músicos más elegidos · Llega al ensayo</h4>${hb(cnt(ens))}
+  <h4>Luchadores más elegidos · Salvaje Fighter</h4>${hb(cnt(fig))}
+  <h4>Fans que más juegan</h4>${top.length?'<ol>'+top.map(([a,r])=>`<li><b>${esc(a)}</b> · ${r.n} partida${r.n===1?'':'s'} · ${r.w} ganada${r.w===1?'':'s'}</li>`).join('')+'</ol>':'<p class="stm">Nadie ha jugado todavía.</p>'}
+  <h4>Logros más conseguidos</h4>${lg.length?'<ol>'+lg.map(([k,v])=>`<li>${esc(LGN(k))} · ${v} fan${v===1?'':'s'}</li>`).join('')+'</ol>':'<p class="stm">Ningún logro todavía.</p>'}
+  <h4>Últimas partidas</h4>${n?'<ol>'+ps.slice(0,10).map(p=>`<li>${fmt(p.created_at)} · <b>${esc(p.apodo)}</b> · ${p.juego==='fighter'?esc(NOMS[p.personaje])+' vs '+esc(NOMS[p.rival]||'?')+(p.gana?' (ganó)':' (perdió)'):esc(NOMS[p.personaje])+' llegó al ensayo · '+p.puntos+' pts'}</li>`).join('')+'</ol>':'<p class="stm">Sin partidas todavía.</p>'}`}
+ catch(e){C.innerHTML='<p class="stm">No se han podido cargar las estadísticas. Prueba con "Actualizar".</p>'}}
+$('jfStRef').onclick=loadStats;
 $('jfReset').onclick=()=>{fillJefe(cleanCfg(CFG_DEF));$('jfSt').textContent='Valores por defecto cargados. Pulsa "Guardar para todos" para aplicarlos.'};
 $('jfForm').onsubmit=async e=>{e.preventDefault();const c=readJefe();$('jfSt').textContent='Guardando…';
  try{if(SUPA){await sb('/rest/v1/config?id=eq.1',{method:'PATCH',tok:jefeTok,prefer:'return=minimal',body:{data:c,updated_at:new Date().toISOString()}})}
