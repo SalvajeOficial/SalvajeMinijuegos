@@ -138,7 +138,7 @@ body.menuon{background:#0b0909;overflow:hidden}body.menuon .top{display:none}
 .lgt .medal{width:26px;height:26px;border-radius:50%;border:3px solid #141110;background:radial-gradient(circle at 35% 30%,var(--m2),var(--m1) 70%)}
 .lg2{border-left:8px solid var(--m1)!important}
 .lg2.off{opacity:.55}.lg2.off .badge{background:#cfc5b6;color:#6b625a}.lg2 b{display:block}.lg2 span{font-size:14px;color:var(--mute)}.lg2 i{font-style:normal;font-size:13px;color:var(--mute);text-align:right}
-.apodo{display:flex;gap:8px;align-items:center;margin:12px 0 0;flex-wrap:wrap}.apodo label{font-weight:800;font-size:14px}.apodo input{flex:1;min-width:140px;min-height:44px;font-size:16px;padding:0 12px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.apodo{display:flex;gap:8px;align-items:center;margin:4px 0 14px;flex-wrap:wrap;border:3px solid var(--line);background:#ffd27a;padding:10px 12px;box-shadow:4px 4px 0 var(--line)}.apodo[hidden]{display:none}.apodo label{font-weight:800;font-size:15px;color:#141110;width:100%}.apodo label small{font-weight:600;font-size:13px}.apodo.need{animation:shk .35s 2;background:#ff8a7a}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.apodo input{flex:1;min-width:140px;min-height:44px;font-size:16px;padding:0 12px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
 .jf fieldset{border:3px solid var(--line);background:var(--card);margin:0 0 12px;padding:10px 12px}.jf legend{font-weight:800;padding:0 6px}
 .jf .rowf{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid light-dark(#e2d9c6,#2e2622)}.jf .rowf:last-child{border:0}
 .jf input[type=range]{width:100%}.jf output{font-weight:800;text-align:right}.jf .chk{display:flex;gap:8px;align-items:center;font-weight:800;padding:6px 0}.jf .chk input{width:22px;height:22px}
@@ -178,8 +178,8 @@ body.menuon{background:#0b0909;overflow:hidden}body.menuon .top{display:none}
 <section id="sel" hidden>
  <div class="glogo" id="lg3"></div>
  <p class="intro">Hoy hay ensayo y vas tarde, como siempre. Elige a tu músico y supera <b>tres niveles</b> hasta llegar al local. Cada vez que algo te pille, sumas una excusa. Recoge púas y notas para cargar tu habilidad.</p>
+ <div class="apodo" data-web><label for="apo1">Tu apodo para el ranking <small>(así sales en la clasificación)</small></label><input id="apo1" class="apoin" maxlength="16" autocomplete="nickname" placeholder="Ej.: LaReinaDelFunk"></div>
  <div class="grid" id="grid"></div>
- <div class="apodo" data-web><label for="apo1">Tu apodo para el ranking</label><input id="apo1" class="apoin" maxlength="16" autocomplete="nickname" placeholder="Ej.: LaReinaDelFunk"></div>
  <button class="go" id="go" disabled>Elige a un músico</button>
  <div class="selbar"><button class="back" id="selRank">Ver ranking</button><button class="back" id="selBack">← Menú</button></div>
 </section>
@@ -225,9 +225,9 @@ body.menuon{background:#0b0909;overflow:hidden}body.menuon .top{display:none}
 <section id="fsel" hidden>
  <div class="glogo" id="lg4"></div>
  <p class="intro">Uno contra uno en el bar del local, al mejor de tres rondas. <b>El que pierde paga las birras.</b> Puño, patada, defensa y un ataque especial con su instrumento.</p>
+ <div class="apodo" data-web><label for="apo2">Tu apodo para el ranking <small>(así sales en la clasificación)</small></label><input id="apo2" class="apoin" maxlength="16" autocomplete="nickname" placeholder="Ej.: LaReinaDelFunk"></div>
  <h3 class="msec">Tu luchador</h3><div class="grid" id="fgrid"></div>
  <h3 class="msec">Rival</h3><div class="riv" id="friv"></div>
- <div class="apodo" data-web><label for="apo2">Tu apodo para el ranking</label><input id="apo2" class="apoin" maxlength="16" autocomplete="nickname" placeholder="Ej.: LaReinaDelFunk"></div>
  <button class="go" id="fgo" disabled>Elige a tu luchador</button>
  <div class="selbar"><button class="back" id="fRank">Ver ranking</button><button class="back" id="fBack">← Menú</button></div>
 </section>
@@ -488,7 +488,8 @@ function fit(){const r=$('fig').getBoundingClientRect();if(!r.width)return;const
 const ro=new ResizeObserver(fit);ro.observe($('fig'));
 
 function newRun(){const m=M.find(x=>x.id===pick);G={m,lvl:0,pts:0,ptsStart:0,lives:3,meter:0,fx:{slow:0,inv:0,nico:0,turbo:0,dbl:0},trauma:0,flash:0,hurt:0,parts:[],txt:[],rings:[],shots:[],ammo:0,playT:0,t:0,cd:0,state:'map',ex:[]};showMap()}
-$('go').onclick=newRun;
+function askApo(btn,id,fn){let on=false;try{on=SUPA}catch(e){}const box=$(id).closest('.apodo');if(on&&!apo()&&!btn.dataset.asked){btn.dataset.asked=1;box.classList.remove('need');void box.offsetWidth;box.classList.add('need');box.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$(id).focus(),350);return}fn()}
+$('go').onclick=()=>askApo($('go'),'apo1',newRun);
 $('mback').onclick=()=>show('sel');
 function showMap(msg){
  cancelAnimationFrame(raf);musPause();try{MUS.playbackRate=1}catch(e){}const m=G.m;$('mimg').src=url(m.id);$('mname').textContent=m.n.toUpperCase();$('mstat').textContent=G.pts+' puntos · '+G.ex.length+' excusas';
@@ -899,7 +900,7 @@ async function startFight(rival){
  R3on=false;$('f3d').hidden=true;
  newRound();F.vsT=1.9;F.msgT=0;tone(110,.6,'sawtooth',.1,220);cancelAnimationFrame(raf);cancelAnimationFrame(fraf);flast=performance.now();fraf=requestAnimationFrame(floop);
 }
-$('fgo').onclick=()=>startFight();
+$('fgo').onclick=()=>askApo($('fgo'),'apo2',()=>startFight());
 function newRound(){const{p1,p2}=F;[[p1,95,1],[p2,265,-1]].forEach(([f,x,fc])=>{f.x=x;f.y=0;f.vy=0;f.kx=0;f.face=fc;f.hp=f.max;f.atk=null;f.stun=0;f.bstun=0;f.blk=false;f.dead=false});
  F.time=CFG.fighter.tiempo;F.state='intro';F.t=0;F.msg='RONDA '+F.round;F.msgT=1.3;G.shots=[];F.slow=0}
 function fexit(){cancelAnimationFrame(fraf);F=null;musPause();$('f3d').hidden=true;R3on=false;$('stage').classList.remove('fmode');$('fpad').hidden=true;$('fxb').hidden=true;renderFsel();show('fsel')}
