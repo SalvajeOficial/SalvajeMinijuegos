@@ -1,0 +1,13 @@
+SALVAJE · Minijuegos (versión para vuestra web)
+================================================
+Todo es gratis: GitHub Pages (alojamiento) + Supabase plan Free (base de datos). Sin tarjeta.
+
+1. Supabase: crea un proyecto gratis, pega setup.sql en SQL Editor y pulsa Run.
+2. Supabase > Authentication: crea UN usuario (el jefe) y desactiva los registros nuevos.
+3. Supabase > Project Settings > API: copia "Project URL" y la clave "anon public" en config.js.
+4. GitHub: crea un repositorio público, sube TODO el contenido de esta carpeta
+   (incluida la carpeta lib) y activa Settings > Pages (rama main, carpeta /root).
+5. El juego quedará en https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/
+   Panel del jefe: la misma dirección terminada en #jefe
+
+La guía completa, paso a paso, está en el documento que os preparé en Claude.
