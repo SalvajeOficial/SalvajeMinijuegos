@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="darkreader-lock">
 <title>Salvaje: minijuegos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Anton&family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&display=swap" rel="stylesheet">
@@ -102,7 +104,7 @@ img.sp,canvas{image-rendering:pixelated}
 .gp:hover{transform:translateY(-3px)}
 .gp .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 78%;image-rendering:pixelated}
 .gp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,9,.15) 0%,rgba(11,9,9,0) 35%,rgba(11,9,9,.6) 70%,rgba(11,9,9,.95) 100%)}
-.gp .lg{position:absolute;z-index:2;left:3%;width:min(64%,420px);top:4%}.gp .lg::before{content:'';position:absolute;inset:-14% -10% -18% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(8,4,4,.78),rgba(8,4,4,.45) 60%,transparent);pointer-events:none}.gp .lg svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.gp .lg{position:absolute;z-index:2;left:3%;width:min(64%,420px);top:4%}.gp .lg::before{content:'';position:absolute;inset:-14% -10% -18% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(8,4,4,.78),rgba(8,4,4,.45) 60%,transparent);pointer-events:none}.gp .lg svg,.gp .lg img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
 .gp::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,rgba(10,6,6,.88) 0%,rgba(10,6,6,.6) 42%,rgba(10,6,6,0) 72%),linear-gradient(0deg,rgba(10,6,6,.7),rgba(10,6,6,0) 35%)}.gp .bd{position:relative;z-index:2;padding:12px;display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;font:800 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
 .pill.red{background:#d8261d;color:#fff;box-shadow:0 10px 26px rgba(216,38,29,.45)}.pill.red:hover{transform:translateY(-2px)}
@@ -114,7 +116,7 @@ img.sp,canvas{image-rendering:pixelated}
 .mbot{display:flex;gap:10px;max-width:1100px;width:100%;margin:0 auto}.mbot .lk{margin:0;width:auto;min-width:0;font-size:clamp(16px,4.8vw,24px);white-space:nowrap;padding:12px 16px}.mbot .lk span{overflow:hidden;text-overflow:ellipsis;min-width:0}.mbot .lk:first-child{flex:1;justify-content:center;gap:10px}.lkm svg{flex:none}.lkb{cursor:pointer;flex:none;gap:10px}.lkb em{font-size:18px}.lk small{font:600 13px Archivo,sans-serif;text-transform:none;color:#b9ae9d;margin-left:8px}.lk em{font-style:normal;font-size:24px;color:#d8261d}
 body.menuon{background:#0b0909;overflow:hidden}body.menuon .top{display:none}
 @media (prefers-reduced-motion:reduce){.mtop .mark,.mtop .dot{animation:none}}
-.glogo{max-width:560px;margin:12px auto 0;padding:18px 16px 14px;border:3px solid #141110;border-radius:14px;background:radial-gradient(120% 90% at 50% 40%,#4a1512 0%,#1c0d0c 60%,#0e0909 100%);box-shadow:5px 5px 0 #141110}.glogo svg{width:100%;height:auto;display:block}
+.glogo{max-width:560px;margin:12px auto 0;padding:18px 16px 14px;border:3px solid #141110;border-radius:14px;background:radial-gradient(120% 90% at 50% 40%,#4a1512 0%,#1c0d0c 60%,#0e0909 100%);box-shadow:5px 5px 0 #141110}.glogo svg,.glogo img{width:100%;height:auto;display:block}
 </style>
 <section id="menu">
  <div class="mtop">
@@ -1049,7 +1051,7 @@ function logoFighter(k){let pts='';for(let i=0;i<32;i++){const a=i/32*Math.PI*2,
 <text text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="140" fill="url(#lf${k})" stroke="#141110" stroke-width="13" paint-order="stroke">FIGHTER</text>
 <text y="-4" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="140" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2">FIGHTER</text></g>
 <g transform="translate(300,266) rotate(2)"><path d="M-236 -23 H236 L222 0 L236 23 H-236 L-222 0 Z" fill="#141110"/><text text-anchor="middle" y="9" font-family="Archivo,sans-serif" font-weight="900" font-size="21" fill="#ffc21a" letter-spacing="1.5">EL QUE PIERDE PAGA LAS BIRRAS</text></g></svg>`}
-$('lg1').innerHTML=logoEnsayo('a');$('lg3').innerHTML=logoEnsayo('b');$('lg2').innerHTML=logoFighter('a');$('lg4').innerHTML=logoFighter('b');
+[['lg1','e'],['lg3','e'],['lg2','f'],['lg4','f']].forEach(([id,k])=>{$(id).innerHTML=k==='e'?'<img src="logo-ensayo.png" alt="Llega al ensayo: siempre hay una excusa" width="960" height="501">':'<img src="logo-fighter.png" alt="Salvaje Fighter: el que pierde paga las birras" width="960" height="534">'});
 let artDone=false;
 function makeArt(){if(artDone||!BG.mid)return;artDone=true;
  const A=mk(360,450,g=>{const gr=g.createLinearGradient(0,0,0,380);gr.addColorStop(0,'#0b0820');gr.addColorStop(.6,'#2b1030');gr.addColorStop(1,'#7a2a34');g.fillStyle=gr;g.fillRect(0,0,360,450);
